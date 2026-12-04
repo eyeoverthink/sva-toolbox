@@ -171,6 +171,8 @@
     parsePkzip,
     AgentApprovalQueue,
     DEFAULT_AGENT_CARDS,
+    generateEd25519KeypairAsync,
+    verifySvaEr1Async,
   } from './toolbox-core.js';
 
   const enc = new TextEncoder();
@@ -182,16 +184,6 @@
   async function sha256Hex(bytes) {
     const buf = await crypto.subtle.digest('SHA-256', bytes);
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  async function ensureEd25519() {
-    if (edKeypair) return edKeypair;
-    try {
-      edKeypair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
-      return edKeypair;
-    } catch {
-      return null;
-    }
   }
 
   // Tabs
@@ -343,25 +335,17 @@
   });
 
   async function mintReceipt() {
-    const payload = {
-      schema: 'SVA-ER/1',
-      mode: 'browser-local-zero-upload',
-      issuedAt: new Date().toISOString(),
-      toolboxBytes: enc.encode(inputEl.value).length,
-      decisions: queue.history(),
-    };
-    const canonical = JSON.stringify(payload);
-    const digest = await sha256Hex(enc.encode(canonical));
-    const kp = await ensureEd25519();
-    let sigHex = 'webcrypto-ed25519-unavailable';
-    if (kp) {
-      const sig = await crypto.subtle.sign({ name: 'Ed25519' }, kp.privateKey, enc.encode(canonical));
-      sigHex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
-      document.getElementById('receipt-sig-status').textContent = 'Signed (WebCrypto Ed25519)';
-    } else {
-      document.getElementById('receipt-sig-status').textContent = 'Hashed (SHA-256)';
+    const status = document.getElementById('receipt-sig-status');
+    try {
+      // A key generated for this page session; it never leaves the browser. Pin its public key to verify later.
+      if (!edKeypair) edKeypair = await generateEd25519KeypairAsync();
+      const { receipt, deliverable, publicKeyHex } = await queue.receipt({ keypair: edKeypair, agencyName: 'sva-toolbox (browser)' });
+      const check = await verifySvaEr1Async(receipt, { deliverable, expectedPublicKeys: [publicKeyHex] });
+      status.textContent = check.ok ? `Signed and verified (Ed25519, key ${publicKeyHex.slice(0, 12)}…)` : `Verification failed: ${check.outcome}`;
+      document.getElementById('receipt-json').textContent = JSON.stringify({ publicKeyHex, deliverable, receipt }, null, 2);
+    } catch (e) {
+      status.textContent = `Not signed: ${e.message} (this browser may lack WebCrypto Ed25519)`;
     }
-    document.getElementById('receipt-json').textContent = JSON.stringify({ ...payload, sha256: digest, signatureHex: sigHex }, null, 2);
   }
 
   document.getElementById('btn-mint-receipt').addEventListener('click', mintReceipt);
