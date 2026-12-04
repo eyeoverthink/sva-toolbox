@@ -72,8 +72,10 @@ test('Swipe-to-Approve AgentApprovalQueue tracks recommendations and decisions',
   assert.equal(queue.history().length, 2);
 });
 
-test('docs/toolbox-core.js is byte-identical to src/toolbox-core.js', () => {
+test('docs/toolbox-core.js is byte-identical to src/toolbox-core.js', (t) => {
+  const docsPath = path.join(ROOT, 'docs', 'toolbox-core.js');
+  if (!fs.existsSync(docsPath)) { t.skip('docs/ not included in published npm tarball'); return; }
   const src = fs.readFileSync(path.join(ROOT, 'src', 'toolbox-core.js'), 'utf8');
-  const docs = fs.readFileSync(path.join(ROOT, 'docs', 'toolbox-core.js'), 'utf8');
+  const docs = fs.readFileSync(docsPath, 'utf8');
   assert.equal(docs, src);
 });

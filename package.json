@@ -1,6 +1,6 @@
 {
   "name": "@eyeoverthink/sva-toolbox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Zero-upload 100% browser-local file, privacy membrane, PKZIP, and swipe-to-approve OPEG/1 agent gate toolbox with verifiable SVA-ER/1 local-execution receipts.",
   "license": "Apache-2.0",
@@ -14,6 +14,7 @@
   },
   "files": [
     "src/",
+    "test/",
     "README.md",
     "LICENSE"
   ],
