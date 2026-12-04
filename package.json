@@ -1,0 +1,47 @@
+{
+  "name": "@eyeoverthink/sva-toolbox",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-upload 100% browser-local file, privacy membrane, PKZIP, and swipe-to-approve OPEG/1 agent gate toolbox with verifiable SVA-ER/1 local-execution receipts.",
+  "license": "Apache-2.0",
+  "main": "./src/toolbox-core.js",
+  "types": "./src/toolbox-core.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/toolbox-core.d.ts",
+      "import": "./src/toolbox-core.js"
+    }
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "zero-upload",
+    "local-first",
+    "privacy-membrane",
+    "pkzip",
+    "opeg-1",
+    "sva-er-1",
+    "agent-gate",
+    "zero-dependency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eyeoverthink/sva-toolbox.git"
+  },
+  "homepage": "https://eyeoverthink.github.io/sva-toolbox/",
+  "bugs": {
+    "url": "https://github.com/eyeoverthink/sva-toolbox/issues"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
