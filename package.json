@@ -1,8 +1,8 @@
 {
   "name": "@eyeoverthink/sva-toolbox",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
-  "description": "Zero-upload 100% browser-local file, privacy membrane, PKZIP, and swipe-to-approve OPEG/1 agent gate toolbox with verifiable SVA-ER/1 local-execution receipts.",
+  "description": "Zero-upload 100% browser-local file, privacy membrane, PKZIP, and swipe-to-approve OPEG/1 agent gate toolbox with SVA-ER/1 receipts signed by WebCrypto Ed25519 (byte-compatible with @eyeoverthink/sva-gate 2.x).",
   "license": "Apache-2.0",
   "main": "./src/toolbox-core.js",
   "types": "./src/toolbox-core.d.ts",
@@ -37,7 +37,7 @@
     "url": "https://github.com/eyeoverthink/sva-toolbox/issues"
   },
   "scripts": {
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test test/core.test.js test/receipts-and-gate.test.js"
   },
   "publishConfig": {
     "access": "public"
